@@ -2,6 +2,8 @@
 
 線上版：https://wasonisgood.github.io/japan-trip-2027/
 
+小眾鐵道圈 11 天完整行程：https://wasonisgood.github.io/japan-trip-2027/quiet.html
+
 設定最早出發、最晚回來和玩幾晚，頁面會替每條路線算出最便宜的日期。下表是玩 7 晚的結果，單位 NT$，2026-12-23 查價。
 
 ### 玩越久要多少錢（最便宜日期的總花費）
