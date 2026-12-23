@@ -7,7 +7,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","Microsoft JhengHei",sans-serif}
 main{max-width:920px;margin:auto;padding:32px 16px 64px}h1{font-size:30px;line-height:1.3;margin:0 0 6px}h2{font-size:20px;margin:40px 0 12px}
 p{margin:0 0 12px}.dim{color:var(--dim);font-size:14px}a{color:var(--a)}
-#routes{display:grid;gap:8px}
+#routes{display:grid;gap:8px}#routes h2{margin:22px 0 2px}
 #routes button{display:grid;grid-template-columns:1fr auto;gap:0 16px;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;cursor:pointer}
 #routes button[aria-pressed=true]{background:var(--sel);border-color:var(--a)}#routes button:focus-visible{outline:3px solid var(--a);outline-offset:2px}
 #routes b{font-size:17px}#routes span{color:var(--dim);font-size:14px}.n{text-align:right;white-space:nowrap}
@@ -16,13 +16,14 @@ th{font-size:13px;color:var(--dim);font-weight:500}td.n,th.n{text-align:right}.t
 label{display:block;font-size:14px;color:var(--dim);max-width:260px;margin:14px 0}input{width:100%;margin-top:4px;padding:9px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px}
 dl{margin:0}dl>div{display:grid;grid-template-columns:130px 1fr;gap:2px 16px;padding:10px 0;border-bottom:1px solid var(--line)}dt{font-weight:700}dd{margin:0}
 @media(max-width:560px){dl>div{grid-template-columns:1fr}h1{font-size:25px}}
+@media(max-width:600px){#legs tr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid #8884}#legs td{padding:0;border:0}#legs td:nth-child(1){order:1}#legs td:nth-child(5){order:2}#legs td:nth-child(2){order:3;font-weight:600}#legs td:nth-child(6){order:4;text-align:right}#legs td:nth-child(3){order:5}#legs td:nth-child(4){order:6;text-align:right}table:has(#legs) tr:has(th){display:none}}
 </style></head><body><main>
-<h1>一個人去日本，1/5–1/12 哪裡最便宜</h1>
-<p>想看雪選「札幌＋福岡」；只求最省選沖繩。點一條路線看航班、花費和行程。</p>
+<h1>一個人去北海道，1/5–1/12 怎麼走最便宜</h1>
+<p>只玩北海道選「札幌＋旭川、美瑛」；順便去別的城市，最省的是「札幌＋福岡」。點一條路線看班次、花費和行程。</p>
 <p class="dim">2026-12-23 查價。桃園出發、1 位成人、8 天 7 夜、住平價旅舍、不含託運行李。票價與空床隨時會變。</p>
 <div id="routes"></div>
 <h2 id="t1"></h2><p id="why"></p>
-<div class="scroll"><table><thead><tr><th>日期<th>航段<th>時間<th>航空<th class="n">票價<th>查價</tr></thead><tbody id="legs"></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>日期<th>航段<th>時間<th>航空／車船<th class="n">票價<th>查價</tr></thead><tbody id="legs"></tbody></table></div>
 <h2>花費</h2>
 <div class="scroll"><table><tbody id="cost"></tbody></table></div>
 <label>要託運行李的話，填全程費用（台幣）<input id="bag" type="number" min="0" step="100" value="0"></label>
@@ -30,12 +31,23 @@ dl{margin:0}dl>div{display:grid;grid-template-columns:130px 1fr;gap:2px 16px;pad
 <h2>每日行程</h2><dl id="days"></dl>
 <h2>查過但不划算的</h2><ul>
 <li>東京進、札幌出：機票約 NT$15,608。去程飛東京、回程從札幌出都是較貴的方向。</li>
-<li>札幌進、大阪出：約 NT$10,143；札幌進、名古屋出：約 NT$11,053。都比從福岡回來貴。</li>
+<li>札幌進、名古屋出：機票約 NT$11,053，比從福岡、大阪、東京回來都貴。</li>
+<li>札幌進、仙台直飛回台灣：仙台回程要 NT$8,964，機票合計約 NT$15,155。</li>
+<li>台灣直飛函館：去程 NT$7,313，比飛札幌的 4,143 貴很多。</li>
+<li>北海道＆東日本 7 日券（¥11,780）：便宜，但只能搭普通車，冬天從札幌坐到東京要耗掉好幾天，1/5 後也停售。</li>
+<li>北海道鐵路周遊券 5 日（¥22,000 起）：這裡的北海道路線車票加起來都沒這麼多。想跑到網走、釧路才划算。</li>
 <li>佐賀來回：比價首頁寫 5,965，實際查到 NT$7,462，比福岡來回還貴。</li>
 <li>苫小牧到大洗的渡輪：估 ¥16,500 起（約 NT$3,383），比札幌飛東京的 2,170 貴，1/8 也停航。</li>
 <li>基隆到石垣島的船：報導指出目前停航。</li>
 <li>改成 1/3 出發：沖繩、大阪、福岡、東京、札幌來回，都比 1/5 出發貴約 500–1,400。</li></ul>
+<h2>車船票價怎麼來的</h2><ul>
+<li>新幹線用較新的 ¥24,200，另一個網站寫 ¥23,430。沒查到 1 月可用的折扣。<a href="https://mori20.com/shin-hakodate-tokyo/">票價來源</a></li>
+<li>周遊券 ¥40,000 是 2026 年 3 月後的價格。<a href="https://www.jrhokkaido.co.jp/CM/Info/news_en/pdf/joint_pass_202601_en.pdf">JR 公告</a></li>
+<li>特急北斗 ¥9,770：<a href="https://hiddenjapan-gems.com/hokkaido-rail-pass-guide/">來源</a>；函館到青森渡輪 1/9 的票價和班次：<a href="https://travel.willer.co.jp/ferry/search/hokkaido/hakodate/aomori/aomori/20270109/">來源</a>。</li>
+<li>札幌到函館巴士約 ¥2,900–5,650，這裡用高的算：<a href="https://www.bushikaku.net/bus/2688355/">來源</a>；青森夜巴 1/9 約 ¥9,000：<a href="https://www.bushikaku.net/search/aomori_tokyo/aomori_/platform-2205_/">來源</a>；旭川巴士 ¥2,500：<a href="https://www.bushikaku.net/bus/2670555/">來源</a>。</li>
+<li>太平洋渡輪 ¥9,500 是 1/7 後的 2 等票價，<a href="https://www.taiheiyo-ferry.co.jp/">先到官網查 1/8 有沒有開</a>。</li></ul>
 <h2>下訂前確認</h2><ul>
+<li>札幌 Grand Hostel LDK 這個價位查詢時只剩 1 床，沒訂到的話每晚約多 NT$150–300。</li>
 <li>行李用 7 公斤打包，各家廉航手提限制不同，超過要另外付費。</li>
 <li>比價網最低價可能來自代理商，付款前和航空公司官網比一次。</li>
 <li>分開買的機票，前一段延誤時後一段不會自動改。</li>
@@ -44,40 +56,82 @@ dl{margin:0}dl>div{display:grid;grid-template-columns:130px 1fr;gap:2px 16px;pad
 const JPY=0.205,FIXED={food:3000*8,tickets:3000,misc:800};
 const S=(a,b,d,r)=>`https://www.skyscanner.com.tw/transport/flights/${a}/${b}/${d}/${r?r+"/":""}?adultsv2=1&cabinclass=economy&sortby=cheapest`;
 const G=(b)=>`https://www.google.com/travel/flights?q=${encodeURIComponent(`flights from TPE to ${b} on 2027-01-05 through 2027-01-12`)}&hl=zh-TW&curr=TWD`;
+const W=(a,b,d)=>`https://www.google.com/travel/flights?q=${encodeURIComponent(`one way flights from ${a} to ${b} on ${d}`)}&hl=zh-TW&curr=TWD`;
 const TRIP=[
-{name:"札幌＋福岡",tag:"看雪首選",why:"保留北海道四晚，再從福岡回台灣。機票比從東京回來省約 NT$722，福岡機場離市區也近得多。",
+{g:"北海道＋其他城市",name:"札幌＋福岡",tag:"看雪首選",why:"保留北海道四晚，再從福岡回台灣。機票比從東京回來省約 NT$722，福岡機場離市區也近得多。",
  legs:[["1/5（二）","桃園 → 新千歲","12:15–17:00","酷航",4143,"Skyscanner",S("tpe","cts","270105")],["1/9（六）","新千歲 → 福岡","17:10–19:55","捷星日本",1660,"Skyscanner",S("cts","fuk","270109")],["1/12（二）","福岡 → 桃園","10:55–12:40","台灣虎航",3168,"Skyscanner",S("fuk","tpe","270112")]],
  bed:5025,beds:"札幌 Grand Hostel LDK Odori Park 混合床位 4 晚 2,687（8.0 分）＋福岡 Guesthouse Matsuo B 單人房、共用衛浴 3 晚 2,338（9.0 分）",local:8600,
  days:[["1/5","17:00 到新千歲，進市區吃湯咖哩或拉麵。"],["1/6","小樽一日：運河、堺町通、三角市場。"],["1/7","北海道神宮、圓山公園，傍晚藻岩山夜景。"],["1/8","二條市場、啤酒博物館、狸小路。"],["1/9","上午大通公園，下午去機場，17:10 飛福岡。"],["1/10","太宰府天滿宮、天神，晚上屋台。"],["1/11","糸島海岸或柳川，擇一。"],["1/12","早上去機場，10:55 起飛。"]]},
-{name:"札幌＋東京",tag:"原本的方案",why:"最接近你一開始想要的組合，總花費和福岡版只差幾百元，但要搭早上 8 點的飛機。",
+{g:"北海道＋其他城市",name:"札幌＋東京（飛機）",tag:"原本的方案",why:"最接近你一開始想要的組合，總花費和福岡版只差幾百元，但要搭早上 8 點的飛機。",
  legs:[["1/5（二）","桃園 → 新千歲","12:15–17:00","酷航",4143,"Skyscanner",S("tpe","cts","270105")],["1/8（五）","新千歲 → 成田","08:00–09:45","春秋航空日本",2170,"Skyscanner",S("cts","tyoa","270108")],["1/12（二）","成田 → 桃園","12:10–15:25","酷航",3380,"Skyscanner",S("tyoa","tpe","270112")]],
  bed:3943,beds:"札幌 Grand Hostel LDK Odori Park 混合床位 3 晚 1,919（8.0 分）＋東京 江戶東京旅舍 混合床位 4 晚 2,024（8.6 分）",local:12160,
  days:[["1/5","17:00 到新千歲，進市區吃拉麵。"],["1/6","小樽一日。"],["1/7","二條市場、北海道神宮、藻岩山夜景。"],["1/8","約 06:00 離開札幌，下午淺草、上野。"],["1/9","明治神宮、原宿、澀谷。"],["1/10","鎌倉、江之島，或築地、秋葉原。"],["1/11","清澄白河、谷中銀座。"],["1/12","09:30 前到成田，12:10 起飛。"]]},
-{name:"沖繩",tag:"總花費最低",why:"機票和總花費都最低。1 月不適合下水，適合散步、水族館和吃東西；北部景點搭巴士比較花時間。",
+{g:"不去北海道",name:"沖繩",tag:"總花費最低",why:"機票和總花費都最低。1 月不適合下水，適合散步、水族館和吃東西；北部景點搭巴士比較花時間。",
  legs:[["1/5（二）去","桃園 ⇄ 那霸","去程 18:20–20:40","台灣虎航",5338,"Google",G("OKA")]],
  bed:3609,beds:"那霸 ゲストハウスブルーオーシャン那覇 混合床位 7 晚（8.0 分）",local:8000,
  days:[["1/5","晚上到那霸，國際通吃宵夜。"],["1/6","首里城、壺屋陶器街。"],["1/7","搭巴士去美麗海水族館，整天。"],["1/8","北谷美國村看夕陽。"],["1/9","齋場御嶽、南部海岸。"],["1/10","瀨長島、波之上宮。"],["1/11","搭船去座間味或渡嘉敷，看海象決定。"],["1/12","市場買伴手禮，依回程航班去機場。"]]},
-{name:"大阪（含京都、奈良）",tag:"城市行最划算",why:"不看雪的話最划算。床位便宜，京都、奈良、神戶都能當天來回，七天不會悶。",
+{g:"不去北海道",name:"大阪（含京都、奈良）",tag:"城市行最划算",why:"不看雪的話最划算。床位便宜，京都、奈良、神戶都能當天來回，七天不會悶。",
  legs:[["1/5（二）去","桃園 ⇄ 關西","去程 09:00–12:20","泰國獅航",7381,"Google",G("KIX")]],
  bed:3173,beds:"大阪 Wa N Wa 旅館 混合床位 7 晚（8.4 分）",local:10000,
  days:[["1/5","中午到關西，下午道頓堀。"],["1/6","京都：伏見稻荷、清水寺、祇園。"],["1/7","奈良公園、東大寺。"],["1/8","京都：嵐山、金閣寺。"],["1/9","大阪城、中之島、新世界。"],["1/10","神戶、姬路城。"],["1/11","中崎町、梅田。"],["1/12","依回程航班去機場。"]]},
-{name:"福岡",tag:"最輕鬆",why:"飛行時間短、機場近市區，這個價位還能睡單人房。",
+{g:"不去北海道",name:"福岡",tag:"最輕鬆",why:"飛行時間短、機場近市區，這個價位還能睡單人房。",
  legs:[["1/5、1/12","桃園 ⇄ 福岡","去 06:45–10:00／回 10:55–12:40","台灣虎航",6674,"Skyscanner",S("tpe","fuk","270105","270112")]],
  bed:4939,beds:"福岡 Guesthouse Matsuo B 單人房、共用衛浴 7 晚（9.0 分）",local:8000,
  days:[["1/5","上午抵達，天神、大濠公園。"],["1/6","太宰府天滿宮。"],["1/7","門司港、小倉城。"],["1/8","糸島海岸。"],["1/9","柳川遊船。"],["1/10","博多舊市街、櫛田神社、屋台。"],["1/11","能古島或購物。"],["1/12","10:55 起飛。"]]},
-{name:"只玩北海道",tag:"雪最多，也最貴",why:"不用再搭國內線，但從札幌直飛回台灣較貴，三連休的床位也漲價。",
+{g:"只玩北海道",name:"札幌定點",tag:"不用換旅館",why:"不用再搭國內線，行李放著就好；缺點是三連休的床位漲價。",
  legs:[["1/5、1/12","桃園 ⇄ 新千歲","去 12:15–17:00／回 14:10–18:00","去酷航、回泰越捷",10330,"Skyscanner",S("tpe","cts","270105","270112")]],
  bed:7074,beds:"札幌 Guest House 庵 Anne 混合床位 7 晚、含早餐（9.1 分）",local:8000,
- days:[["1/5","17:00 到新千歲，進市區。"],["1/6","小樽一日。"],["1/7","北海道神宮、藻岩山夜景。"],["1/8","定山溪溫泉一日。"],["1/9","登別地獄谷，車資另計。"],["1/10","二條市場、啤酒博物館。"],["1/11","札幌近郊玩雪或自由日。"],["1/12","14:10 起飛。"]]}];
+ days:[["1/5","17:00 到新千歲，進市區。"],["1/6","小樽一日。"],["1/7","北海道神宮、藻岩山夜景。"],["1/8","定山溪溫泉一日。"],["1/9","登別地獄谷，車資另計。"],["1/10","二條市場、啤酒博物館。"],["1/11","札幌近郊玩雪或自由日。"],["1/12","14:10 起飛。"]]},
+{g:"只玩北海道",name:"札幌＋旭川、美瑛",tag:"純北海道最便宜",why:"中間兩晚搬去旭川，看雪地裡的動物園和美瑛，還避開札幌三連休的高房價，比全程住札幌省一點。",
+ legs:[["1/5、1/12","桃園 ⇄ 新千歲","去 12:15–17:00／回 14:10–18:00","去酷航、回泰越捷",10330,"Skyscanner",S("tpe","cts","270105","270112")]],
+ ground:[["1/8、1/10","札幌 ⇄ 旭川","單程約 2 小時","高速巴士",5000]],
+ bed:5574,beds:"札幌 Grand Hostel LDK Odori Park 3 晚 1,919（8.0 分）＋旭川 TOTONOU Place 2 晚 1,846（8.5 分）＋札幌 Guesthouse OYADO 2 晚、含早餐 1,809（9.3 分），都是混合床位",local:9060,
+ days:[["1/5","17:00 到新千歲，進市區。"],["1/6","小樽一日。"],["1/7","北海道神宮、藻岩山夜景。"],["1/8","搭巴士到旭川，晚上吃旭川拉麵。"],["1/9","旭山動物園看企鵝散步，是否舉行看當天積雪。"],["1/10","早上美瑛雪景，下午回札幌。"],["1/11","二條市場、啤酒博物館、狸小路。"],["1/12","14:10 起飛。"]]},
+{g:"只玩北海道",name:"札幌進、函館出",tag:"不走回頭路",why:"一路往南玩，最後直接從函館飛回台灣。函館夜景和朝市都有，但函館回台灣的機票較貴。",
+ legs:[["1/5（二）","桃園 → 新千歲","12:15–17:00","酷航",4143,"Skyscanner",S("tpe","cts","270105")],["1/12（二）","函館 → 桃園","12:20–16:00","台灣虎航",7419,"Google",W("HKD","TPE","2027-01-12")]],
+ ground:[["1/10（日）","札幌 → 函館","約 5.5 小時","高速はこだて号",5650]],
+ bed:6620,beds:"札幌 Guest House 庵 Anne 混合床位 5 晚、含早餐 5,164（9.1 分）＋函館 HakoBA 混合床位 2 晚 1,456（8.8 分）",local:6830,
+ days:[["1/5","17:00 到新千歲，進市區。"],["1/6","小樽一日。"],["1/7","北海道神宮、藻岩山夜景。"],["1/8","定山溪溫泉，車資另計。"],["1/9","啤酒博物館、狸小路。"],["1/10","搭巴士到函館，傍晚看函館山夜景。"],["1/11","五稜郭、元町、金森倉庫。"],["1/12","早上朝市，12:20 起飛。"]]},
+{g:"北海道＋其他城市",name:"新幹線：札幌＋函館＋東京",tag:"搭北海道新幹線",why:"特急北斗到函館，住一晚，隔天搭新幹線約 4 小時直達東京。這是為了體驗搭車：同一天函館飛成田只要 NT$1,906，新幹線約 NT$4,961。",
+ legs:[["1/5（二）","桃園 → 新千歲","12:15–17:00","酷航",4143,"Skyscanner",S("tpe","cts","270105")],["1/12（二）","成田 → 桃園","12:10–15:25","酷航",3380,"Skyscanner",S("tyoa","tpe","270112")]],
+ ground:[["1/8（五）","札幌 → 函館","特急","JR 北斗",9770],["1/9（六）","新函館北斗 → 東京","約 4 小時","新幹線隼號",24200]],
+ bed:4040,beds:"札幌 Grand Hostel LDK Odori Park 3 晚 1,919（8.0 分）＋函館 HakoBA 1 晚 615（8.8 分）＋東京 江戶東京旅舍 3 晚 1,506（8.6 分），都是混合床位",local:10470,
+ days:[["1/5","17:00 到新千歲，進市區。"],["1/6","小樽一日。"],["1/7","北海道神宮、二條市場、藻岩山夜景。"],["1/8","早上搭北斗到函館，傍晚函館山夜景。"],["1/9","早上朝市、五稜郭，下午新幹線到東京。"],["1/10","淺草、上野、秋葉原。"],["1/11","明治神宮、原宿、澀谷。"],["1/12","09:30 前到成田，12:10 起飛。"]]},
+{g:"北海道＋其他城市",name:"新幹線周遊券：札幌＋函館＋仙台＋東京",tag:"搭最多新幹線",why:"買 6 日券 ¥40,000，從 1/7 用到 1/12。只比單買車票多約 NT$400，就多一趟仙台、松島來回。限持外國護照的旅客。",
+ legs:[["1/5（二）","桃園 → 新千歲","12:15–17:00","酷航",4143,"Skyscanner",S("tpe","cts","270105")],["1/12（二）","成田 → 桃園","12:10–15:25","酷航",3380,"Skyscanner",S("tyoa","tpe","270112")]],
+ ground:[["1/7–1/12","札幌－函館－東京－仙台","連續 6 天","JR 東日本・南北海道周遊券",40000]],
+ bed:4040,beds:"札幌 Grand Hostel LDK Odori Park 3 晚 1,919（8.0 分）＋函館 HakoBA 1 晚 615（8.8 分）＋東京 江戶東京旅舍 3 晚 1,506（8.6 分），都是混合床位",local:6430,
+ days:[["1/5","17:00 到新千歲，進市區。"],["1/6","札幌市區：北海道神宮、藻岩山夜景。"],["1/7","周遊券啟用，小樽一日。"],["1/8","搭北斗到函館，傍晚函館山夜景。"],["1/9","早上朝市，下午新幹線到東京。"],["1/10","淺草、上野、澀谷。"],["1/11","新幹線來回仙台、松島，先劃位，這天是連假最後一天。"],["1/12","搭成田特快去機場，12:10 起飛。"]]},
+{g:"北海道＋其他城市",name:"札幌＋函館＋東京（飛機）",tag:"玩到函館又省錢",why:"和新幹線版玩的地方一樣，只是改搭巴士和廉航，全程省約 NT$3,700。",
+ legs:[["1/5（二）","桃園 → 新千歲","12:15–17:00","酷航",4143,"Skyscanner",S("tpe","cts","270105")],["1/9（六）","函館 → 成田","10:55–12:25","春秋航空日本",1906,"Skyscanner",S("hkd","tyoa","270109")],["1/12（二）","成田 → 桃園","12:10–15:25","酷航",3380,"Skyscanner",S("tyoa","tpe","270112")]],
+ ground:[["1/8（五）","札幌 → 函館","約 5.5 小時","高速はこだて号",5650]],
+ bed:4040,beds:"札幌 Grand Hostel LDK Odori Park 3 晚 1,919（8.0 分）＋函館 HakoBA 1 晚 615（8.8 分）＋東京 江戶東京旅舍 3 晚 1,506（8.6 分），都是混合床位",local:11530,
+ days:[["1/5","17:00 到新千歲，進市區。"],["1/6","小樽一日。"],["1/7","北海道神宮、二條市場、藻岩山夜景。"],["1/8","一早搭巴士，中午到函館，下午元町，傍晚夜景。"],["1/9","清早朝市，10:55 起飛，下午淺草。"],["1/10","明治神宮、原宿、澀谷。"],["1/11","鎌倉、江之島。"],["1/12","09:30 前到成田，12:10 起飛。"]]},
+{g:"北海道＋其他城市",name:"青函渡輪＋夜巴：札幌＋函館＋青森＋東京",tag:"搭船過津輕海峽",why:"搭渡輪過津輕海峽，再搭夜巴到東京，省一晚住宿。花費和飛機版差不多，但比較累，冬天也可能因風浪停航。",
+ legs:[["1/5（二）","桃園 → 新千歲","12:15–17:00","酷航",4143,"Skyscanner",S("tpe","cts","270105")],["1/12（二）","成田 → 桃園","12:10–15:25","酷航",3380,"Skyscanner",S("tyoa","tpe","270112")]],
+ ground:[["1/8（五）","札幌 → 函館","約 5.5 小時","高速はこだて号",5650],["1/9（六）","函館 → 青森","12:30–16:05","津輕海峽渡輪",3160],["1/9（六）晚","青森 → 東京","夜行，隔天早上到","夜行巴士",9000]],
+ bed:3523,beds:"札幌 Grand Hostel LDK Odori Park 3 晚 1,919（8.0 分）＋函館 HakoBA 1 晚 615（8.8 分）＋車上 1 晚＋東京 江戶東京旅舍 2 晚 989（8.6 分），都是混合床位",local:10130,
+ days:[["1/5","17:00 到新千歲，進市區。"],["1/6","小樽一日。"],["1/7","北海道神宮、二條市場、藻岩山夜景。"],["1/8","搭巴士到函館，傍晚夜景。"],["1/9","早上朝市，12:30 渡輪到青森，晚上搭夜巴。"],["1/10","早上到東京，先寄行李，淺草、上野。"],["1/11","明治神宮、原宿、澀谷。"],["1/12","09:30 前到成田，12:10 起飛。"]]},
+{g:"北海道＋其他城市",name:"太平洋渡輪：札幌＋仙台＋東京",tag:"船上過夜，班次待確認",why:"從苫小牧睡一晚船到仙台，再搭巴士去東京。總價看起來低，但 1/8 是否開航沒查到，仙台到東京的巴士也是估價，訂機票前要先確認。",
+ legs:[["1/5（二）","桃園 → 新千歲","12:15–17:00","酷航",4143,"Skyscanner",S("tpe","cts","270105")],["1/12（二）","成田 → 桃園","12:10–15:25","酷航",3380,"Skyscanner",S("tyoa","tpe","270112")]],
+ ground:[["1/8（五）","苫小牧 → 仙台","19:00–隔天 10:00","太平洋渡輪 2 等",9500],["1/9（六）","仙台 → 東京","下午或傍晚","高速巴士（估）",4000]],
+ bed:3425,beds:"札幌 Grand Hostel LDK Odori Park 3 晚 1,919（8.0 分）＋船上 1 晚＋東京 江戶東京旅舍 3 晚 1,506（8.6 分），都是混合床位",local:10910,
+ days:[["1/5","17:00 到新千歲，進市區。"],["1/6","小樽一日。"],["1/7","北海道神宮、藻岩山夜景。"],["1/8","上午二條市場，下午去苫小牧，19:00 開船。"],["1/9","10:00 到仙台吃牛舌，傍晚巴士去東京。"],["1/10","淺草、上野、秋葉原。"],["1/11","明治神宮、原宿、澀谷。"],["1/12","09:30 前到成田，12:10 起飛。"]]},
+{g:"北海道＋其他城市",name:"札幌＋大阪、京都",tag:"雪景加古都",why:"北海道四晚加關西三晚，最後一天晚上 20:55 才飛，等於多玩一整天。",
+ legs:[["1/5（二）","桃園 → 新千歲","12:15–17:00","酷航",4143,"Skyscanner",S("tpe","cts","270105")],["1/9（六）","新千歲 → 神戶","19:50–21:50","天馬航空",2133,"Skyscanner",S("cts","osaa","270109")],["1/12（二）","關西 → 桃園","20:55–23:15","亞洲航空",3639,"Skyscanner",S("osaa","tpe","270112")]],
+ bed:4228,beds:"札幌 Grand Hostel LDK Odori Park 4 晚 2,687（8.0 分）＋大阪 松旅館 3 晚 1,541（8.6 分），都是混合床位",local:11830,
+ days:[["1/5","17:00 到新千歲，進市區。"],["1/6","小樽一日。"],["1/7","北海道神宮、藻岩山夜景。"],["1/8","二條市場、啤酒博物館。"],["1/9","白天市區，19:50 飛神戶，深夜到大阪。"],["1/10","京都：伏見稻荷、清水寺、祇園。"],["1/11","奈良公園、東大寺，晚上道頓堀。"],["1/12","大阪城、梅田，傍晚去關西機場。"]]}];
+const GROUPS=["只玩北海道","北海道＋其他城市","不去北海道"];
 const $=i=>document.getElementById(i),f=n=>"NT$"+Math.round(n).toLocaleString("en-US"),air=t=>t.legs.reduce((s,l)=>s+l[4],0);
-const total=t=>air(t)+t.bed+(t.local+FIXED.food+FIXED.tickets)*JPY+FIXED.misc;let cur=0;
-$("routes").innerHTML=TRIP.map((t,i)=>`<button data-i="${i}"><b>${t.name}</b><b class="n">${f(total(t))}</b><span>${t.tag}</span><span class="n">機票 ${f(air(t))}</span></button>`).join("");
+const land=t=>(t.ground||[]).reduce((s,g)=>s+g[4],0),yen=n=>"¥"+n.toLocaleString("en-US");
+const total=t=>air(t)+t.bed+(land(t)+t.local+FIXED.food+FIXED.tickets)*JPY+FIXED.misc;let cur=TRIP.findIndex(t=>t.name==="札幌＋福岡");
+$("routes").innerHTML=GROUPS.map(g=>`<h2>${g}</h2>`+TRIP.map((t,i)=>[t,i]).filter(x=>x[0].g===g).sort((a,b)=>total(a[0])-total(b[0])).map(([t,i])=>`<button data-i="${i}"><b>${t.name}</b><b class="n">${f(total(t))}</b><span>${t.tag}</span><span class="n">機票 ${f(air(t))}</span></button>`).join("")).join("");
 function draw(){const t=TRIP[cur],bag=Math.max(0,+$("bag").value||0);
- document.querySelectorAll("#routes button").forEach((b,i)=>b.setAttribute("aria-pressed",i===cur));
+ document.querySelectorAll("#routes button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===cur));
  $("t1").textContent=t.name;$("why").textContent=t.why;
- $("legs").innerHTML=t.legs.map(l=>`<tr><td>${l[0]}<td>${l[1]}<td>${l[2]}<td>${l[3]}<td class="n">${f(l[4])}<td><a href="${l[6]}" target="_blank" rel="noopener">${l[5]}</a></tr>`).join("");
- $("cost").innerHTML=[["機票",air(t)],["住宿 7 晚",t.bed],["當地交通（估）",t.local*JPY],["餐飲（估，每天 ¥3,000）",FIXED.food*JPY],["門票（估）",FIXED.tickets*JPY],["網卡、保險（估）",FIXED.misc],["託運行李",bag]].map(r=>`<tr><td>${r[0]}<td class="n">${f(r[1])}</tr>`).join("")+`<tr class="total"><td>合計<td class="n">${f(total(t)+bag)}</tr>`;
+ $("legs").innerHTML=t.legs.map(l=>`<tr><td>${l[0]}<td>${l[1]}<td>${l[2]}<td>${l[3]}<td class="n">${f(l[4])}<td><a href="${l[6]}" target="_blank" rel="noopener">${l[5]}</a></tr>`).concat((t.ground||[]).map(g=>`<tr><td>${g[0]}<td>${g[1]}<td>${g[2]}<td>${g[3]}<td class="n">${yen(g[4])}<td>見說明</tr>`)).map((s,i)=>[s,+s.match(/1\/(\d+)/)[1],i]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0]).join("");
+ $("cost").innerHTML=[["機票",air(t)],["住宿 7 晚",t.bed],...(t.ground?[["跨城市車票、船票",land(t)*JPY]]:[]),["當地交通（估）",t.local*JPY],["餐飲（估，每天 ¥3,000）",FIXED.food*JPY],["門票（估）",FIXED.tickets*JPY],["網卡、保險（估）",FIXED.misc],["託運行李",bag]].map(r=>`<tr><td>${r[0]}<td class="n">${f(r[1])}</tr>`).join("")+`<tr class="total"><td>合計<td class="n">${f(total(t)+bag)}</tr>`;
  $("note").textContent="住宿："+t.beds+"。訂房時可能另加稅費。";
  $("days").innerHTML=t.days.map(d=>`<div><dt>${d[0]}</dt><dd>${d[1]}</dd></div>`).join("");}
-$("routes").addEventListener("click",e=>{const b=e.target.closest("button");if(b){cur=+b.dataset.i;draw()}});$("bag").addEventListener("input",draw);draw();
+$("routes").addEventListener("click",e=>{const b=e.target.closest("button");if(b){cur=+b.dataset.i;draw();$("t1").scrollIntoView()}});$("bag").addEventListener("input",draw);draw();
 </script></body></html>
