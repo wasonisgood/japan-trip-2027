@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一個人的日本便宜行 2027 年 1 月</title>
+<style>
+:root{--bg:#f5f8fa;--card:#fff;--ink:#17242e;--dim:#566773;--line:#d5dfe5;--a:#0a5f8a;--sel:#e3f0f7;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#10181e;--card:#18232b;--ink:#e6eef2;--dim:#9db0bc;--line:#2c3b46;--a:#74c2ea;--sel:#1d3441}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:920px;margin:auto;padding:32px 16px 64px}h1{font-size:30px;line-height:1.3;margin:0 0 6px}h2{font-size:20px;margin:40px 0 12px}
+p{margin:0 0 12px}.dim{color:var(--dim);font-size:14px}a{color:var(--a)}
+#routes{display:grid;gap:8px}
+#routes button{display:grid;grid-template-columns:1fr auto;gap:0 16px;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;cursor:pointer}
+#routes button[aria-pressed=true]{background:var(--sel);border-color:var(--a)}#routes button:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+#routes b{font-size:17px}#routes span{color:var(--dim);font-size:14px}.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--dim);font-weight:500}td.n,th.n{text-align:right}.total td{font-weight:700;font-size:20px;border:0}
+label{display:block;font-size:14px;color:var(--dim);max-width:260px;margin:14px 0}input{width:100%;margin-top:4px;padding:9px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px}
+dl{margin:0}dl>div{display:grid;grid-template-columns:130px 1fr;gap:2px 16px;padding:10px 0;border-bottom:1px solid var(--line)}dt{font-weight:700}dd{margin:0}
+@media(max-width:560px){dl>div{grid-template-columns:1fr}h1{font-size:25px}}
+</style></head><body><main>
+<h1>一個人去日本，1/5–1/12 哪裡最便宜</h1>
+<p>想看雪選「札幌＋福岡」；只求最省選沖繩。點一條路線看航班、花費和行程。</p>
+<p class="dim">2026-12-23 查價。桃園出發、1 位成人、8 天 7 夜、住平價旅舍、不含託運行李。票價與空床隨時會變。</p>
+<div id="routes"></div>
+<h2 id="t1"></h2><p id="why"></p>
+<div class="scroll"><table><thead><tr><th>日期<th>航段<th>時間<th>航空<th class="n">票價<th>查價</tr></thead><tbody id="legs"></tbody></table></div>
+<h2>花費</h2>
+<div class="scroll"><table><tbody id="cost"></tbody></table></div>
+<label>要託運行李的話，填全程費用（台幣）<input id="bag" type="number" min="0" step="100" value="0"></label>
+<p class="dim" id="note"></p>
+<h2>每日行程</h2><dl id="days"></dl>
+<h2>查過但不划算的</h2><ul>
+<li>東京進、札幌出：機票約 NT$15,608。去程飛東京、回程從札幌出都是較貴的方向。</li>
+<li>札幌進、大阪出：約 NT$10,143；札幌進、名古屋出：約 NT$11,053。都比從福岡回來貴。</li>
+<li>佐賀來回：比價首頁寫 5,965，實際查到 NT$7,462，比福岡來回還貴。</li>
+<li>苫小牧到大洗的渡輪：估 ¥16,500 起（約 NT$3,383），比札幌飛東京的 2,170 貴，1/8 也停航。</li>
+<li>基隆到石垣島的船：報導指出目前停航。</li>
+<li>改成 1/3 出發：沖繩、大阪、福岡、東京、札幌來回，都比 1/5 出發貴約 500–1,400。</li></ul>
+<h2>下訂前確認</h2><ul>
+<li>行李用 7 公斤打包，各家廉航手提限制不同，超過要另外付費。</li>
+<li>比價網最低價可能來自代理商，付款前和航空公司官網比一次。</li>
+<li>分開買的機票，前一段延誤時後一段不會自動改。</li>
+<li>1/9–1/11 是日本三連休，床位先訂可免費取消的。</li></ul>
+</main><script>
+const JPY=0.205,FIXED={food:3000*8,tickets:3000,misc:800};
+const S=(a,b,d,r)=>`https://www.skyscanner.com.tw/transport/flights/${a}/${b}/${d}/${r?r+"/":""}?adultsv2=1&cabinclass=economy&sortby=cheapest`;
+const G=(b)=>`https://www.google.com/travel/flights?q=${encodeURIComponent(`flights from TPE to ${b} on 2027-01-05 through 2027-01-12`)}&hl=zh-TW&curr=TWD`;
+const TRIP=[
+{name:"札幌＋福岡",tag:"看雪首選",why:"保留北海道四晚，再從福岡回台灣。機票比從東京回來省約 NT$722，福岡機場離市區也近得多。",
+ legs:[["1/5（二）","桃園 → 新千歲","12:15–17:00","酷航",4143,"Skyscanner",S("tpe","cts","270105")],["1/9（六）","新千歲 → 福岡","17:10–19:55","捷星日本",1660,"Skyscanner",S("cts","fuk","270109")],["1/12（二）","福岡 → 桃園","10:55–12:40","台灣虎航",3168,"Skyscanner",S("fuk","tpe","270112")]],
+ bed:5025,beds:"札幌 Grand Hostel LDK Odori Park 混合床位 4 晚 2,687（8.0 分）＋福岡 Guesthouse Matsuo B 單人房、共用衛浴 3 晚 2,338（9.0 分）",local:8600,
+ days:[["1/5","17:00 到新千歲，進市區吃湯咖哩或拉麵。"],["1/6","小樽一日：運河、堺町通、三角市場。"],["1/7","北海道神宮、圓山公園，傍晚藻岩山夜景。"],["1/8","二條市場、啤酒博物館、狸小路。"],["1/9","上午大通公園，下午去機場，17:10 飛福岡。"],["1/10","太宰府天滿宮、天神，晚上屋台。"],["1/11","糸島海岸或柳川，擇一。"],["1/12","早上去機場，10:55 起飛。"]]},
+{name:"札幌＋東京",tag:"原本的方案",why:"最接近你一開始想要的組合，總花費和福岡版只差幾百元，但要搭早上 8 點的飛機。",
+ legs:[["1/5（二）","桃園 → 新千歲","12:15–17:00","酷航",4143,"Skyscanner",S("tpe","cts","270105")],["1/8（五）","新千歲 → 成田","08:00–09:45","春秋航空日本",2170,"Skyscanner",S("cts","tyoa","270108")],["1/12（二）","成田 → 桃園","12:10–15:25","酷航",3380,"Skyscanner",S("tyoa","tpe","270112")]],
+ bed:3943,beds:"札幌 Grand Hostel LDK Odori Park 混合床位 3 晚 1,919（8.0 分）＋東京 江戶東京旅舍 混合床位 4 晚 2,024（8.6 分）",local:12160,
+ days:[["1/5","17:00 到新千歲，進市區吃拉麵。"],["1/6","小樽一日。"],["1/7","二條市場、北海道神宮、藻岩山夜景。"],["1/8","約 06:00 離開札幌，下午淺草、上野。"],["1/9","明治神宮、原宿、澀谷。"],["1/10","鎌倉、江之島，或築地、秋葉原。"],["1/11","清澄白河、谷中銀座。"],["1/12","09:30 前到成田，12:10 起飛。"]]},
+{name:"沖繩",tag:"總花費最低",why:"機票和總花費都最低。1 月不適合下水，適合散步、水族館和吃東西；北部景點搭巴士比較花時間。",
+ legs:[["1/5（二）去","桃園 ⇄ 那霸","去程 18:20–20:40","台灣虎航",5338,"Google",G("OKA")]],
+ bed:3609,beds:"那霸 ゲストハウスブルーオーシャン那覇 混合床位 7 晚（8.0 分）",local:8000,
+ days:[["1/5","晚上到那霸，國際通吃宵夜。"],["1/6","首里城、壺屋陶器街。"],["1/7","搭巴士去美麗海水族館，整天。"],["1/8","北谷美國村看夕陽。"],["1/9","齋場御嶽、南部海岸。"],["1/10","瀨長島、波之上宮。"],["1/11","搭船去座間味或渡嘉敷，看海象決定。"],["1/12","市場買伴手禮，依回程航班去機場。"]]},
+{name:"大阪（含京都、奈良）",tag:"城市行最划算",why:"不看雪的話最划算。床位便宜，京都、奈良、神戶都能當天來回，七天不會悶。",
+ legs:[["1/5（二）去","桃園 ⇄ 關西","去程 09:00–12:20","泰國獅航",7381,"Google",G("KIX")]],
+ bed:3173,beds:"大阪 Wa N Wa 旅館 混合床位 7 晚（8.4 分）",local:10000,
+ days:[["1/5","中午到關西，下午道頓堀。"],["1/6","京都：伏見稻荷、清水寺、祇園。"],["1/7","奈良公園、東大寺。"],["1/8","京都：嵐山、金閣寺。"],["1/9","大阪城、中之島、新世界。"],["1/10","神戶、姬路城。"],["1/11","中崎町、梅田。"],["1/12","依回程航班去機場。"]]},
+{name:"福岡",tag:"最輕鬆",why:"飛行時間短、機場近市區，這個價位還能睡單人房。",
+ legs:[["1/5、1/12","桃園 ⇄ 福岡","去 06:45–10:00／回 10:55–12:40","台灣虎航",6674,"Skyscanner",S("tpe","fuk","270105","270112")]],
+ bed:4939,beds:"福岡 Guesthouse Matsuo B 單人房、共用衛浴 7 晚（9.0 分）",local:8000,
+ days:[["1/5","上午抵達，天神、大濠公園。"],["1/6","太宰府天滿宮。"],["1/7","門司港、小倉城。"],["1/8","糸島海岸。"],["1/9","柳川遊船。"],["1/10","博多舊市街、櫛田神社、屋台。"],["1/11","能古島或購物。"],["1/12","10:55 起飛。"]]},
+{name:"只玩北海道",tag:"雪最多，也最貴",why:"不用再搭國內線，但從札幌直飛回台灣較貴，三連休的床位也漲價。",
+ legs:[["1/5、1/12","桃園 ⇄ 新千歲","去 12:15–17:00／回 14:10–18:00","去酷航、回泰越捷",10330,"Skyscanner",S("tpe","cts","270105","270112")]],
+ bed:7074,beds:"札幌 Guest House 庵 Anne 混合床位 7 晚、含早餐（9.1 分）",local:8000,
+ days:[["1/5","17:00 到新千歲，進市區。"],["1/6","小樽一日。"],["1/7","北海道神宮、藻岩山夜景。"],["1/8","定山溪溫泉一日。"],["1/9","登別地獄谷，車資另計。"],["1/10","二條市場、啤酒博物館。"],["1/11","札幌近郊玩雪或自由日。"],["1/12","14:10 起飛。"]]}];
+const $=i=>document.getElementById(i),f=n=>"NT$"+Math.round(n).toLocaleString("en-US"),air=t=>t.legs.reduce((s,l)=>s+l[4],0);
+const total=t=>air(t)+t.bed+(t.local+FIXED.food+FIXED.tickets)*JPY+FIXED.misc;let cur=0;
+$("routes").innerHTML=TRIP.map((t,i)=>`<button data-i="${i}"><b>${t.name}</b><b class="n">${f(total(t))}</b><span>${t.tag}</span><span class="n">機票 ${f(air(t))}</span></button>`).join("");
+function draw(){const t=TRIP[cur],bag=Math.max(0,+$("bag").value||0);
+ document.querySelectorAll("#routes button").forEach((b,i)=>b.setAttribute("aria-pressed",i===cur));
+ $("t1").textContent=t.name;$("why").textContent=t.why;
+ $("legs").innerHTML=t.legs.map(l=>`<tr><td>${l[0]}<td>${l[1]}<td>${l[2]}<td>${l[3]}<td class="n">${f(l[4])}<td><a href="${l[6]}" target="_blank" rel="noopener">${l[5]}</a></tr>`).join("");
+ $("cost").innerHTML=[["機票",air(t)],["住宿 7 晚",t.bed],["當地交通（估）",t.local*JPY],["餐飲（估，每天 ¥3,000）",FIXED.food*JPY],["門票（估）",FIXED.tickets*JPY],["網卡、保險（估）",FIXED.misc],["託運行李",bag]].map(r=>`<tr><td>${r[0]}<td class="n">${f(r[1])}</tr>`).join("")+`<tr class="total"><td>合計<td class="n">${f(total(t)+bag)}</tr>`;
+ $("note").textContent="住宿："+t.beds+"。訂房時可能另加稅費。";
+ $("days").innerHTML=t.days.map(d=>`<div><dt>${d[0]}</dt><dd>${d[1]}</dd></div>`).join("");}
+$("routes").addEventListener("click",e=>{const b=e.target.closest("button");if(b){cur=+b.dataset.i;draw()}});$("bag").addEventListener("input",draw);draw();
+</script></body></html>
