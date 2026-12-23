@@ -21,15 +21,18 @@ input,select{width:100%;margin-top:4px;padding:9px;font:inherit;color:var(--ink)
 #cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-variant-numeric:tabular-nums}#cal span{font-size:13px;color:var(--dim);text-align:center}
 #cal button{font:inherit;font-size:13px;line-height:1.35;padding:6px 0;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;cursor:pointer;min-width:0}#cal button b{display:block;font-size:12px}
 #cal .low b{color:var(--a)}#cal button[aria-pressed=true]{background:var(--sel);border-color:var(--a)}#cal button:disabled{opacity:.4;cursor:default}#cal button:focus-visible{outline:3px solid var(--a)}
+#len button{font:inherit;color:var(--a);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;white-space:nowrap}#len .on td{background:var(--sel);font-weight:700}#len td{white-space:nowrap;padding-right:6px;font-size:15px}
 @media(max-width:420px){#cal button b{font-size:11px}#cal{gap:3px}}
 </style></head><body><main>
 <h1>一個人去北海道，哪幾天去最便宜</h1>
 <p>選你能去的期間和天數，每條路線會自動挑最便宜的日期。</p>
-<div class="pick"><label>最早出發<input id="from" type="date" min="2027-01-03" max="2027-02-09" value="2027-01-03"></label><label>最晚回到台灣<input id="to" type="date" min="2027-01-08" max="2027-02-14" value="2027-02-14"></label><label>玩幾晚<select id="n"><option>5<option>6<option selected>7<option>8<option>9</select></label></div>
+<div class="pick"><label>最早出發<input id="from" type="date" min="2027-01-03" max="2027-02-09" value="2027-01-03"></label><label>最晚回到台灣<input id="to" type="date" min="2027-01-08" max="2027-02-14" value="2027-02-14"></label><label>玩幾晚<select id="n"></select></label><label>步調<select id="pace"><option value="normal">一般<option value="easy">輕鬆，每玩兩天留一天空白</select></label></div>
 <p class="dim">2026-12-23 查價。桃園出發、1 位成人、住平價旅舍、不含託運行李。票價與空床隨時會變。</p>
 <div id="routes"></div>
 <h2 id="t1"></h2><p id="why"></p>
 <h2>哪天出發</h2><p class="dim">數字是那天出發的估算總花費。點日期換方案，藍字是最便宜的三天。</p><div id="cal"></div>
+<h2>多玩幾天要多少錢</h2><p class="dim">同一條路線，各天數最便宜的日期。點天數就能換。</p>
+<div class="scroll"><table><thead><tr><th>天數<th>日期<th class="n">總花費<th class="n">平均每天</tr></thead><tbody id="len"></tbody></table></div>
 <h2>班次與車船</h2>
 <div class="scroll"><table><thead><tr><th>日期<th>路段<th>時間<th>航空／車船<th class="n">票價<th>查價</tr></thead><tbody id="legs"></tbody></table></div>
 <p class="dim" id="ln"></p>
@@ -96,26 +99,29 @@ const JPY=.205,LAST=42,WK="日一二三四五六",$=i=>document.getElementById(i
 const day=i=>new Date(Date.UTC(2027,0,3+i)),iso=i=>day(i).toISOString().slice(0,10),idx=s=>Math.round((Date.parse(s)-Date.UTC(2027,0,3))/864e5),md=i=>`${day(i).getUTCMonth()+1}/${day(i).getUTCDate()}`,mdw=i=>`${md(i)}（${WK[day(i).getUTCDay()]}）`;
 const bed=(c,i)=>{const d=iso(i).slice(5);let k=0;SEG.forEach((s,j)=>{if(d>=s)k=j});return BED[c][k]};
 const fare=(k,i)=>{const l=LIVE[k+md(i)];return l?l[2]:FARE[k][i]};
+const tick=n=>3000*Math.max(1,n/7);
+// 超過 7 晚時，多出來的天數可加在兩晚以上的城市，第一站至少佔四成
 // 從第 i 天出發、玩 n 晚，列出所有分配晚數的方式，回傳最便宜的
 function best(t,i,n){let win=null;
  (function go(p,d,left,ev,air,beds,yen){
   if(p===t.path.length){if(left)return;if(t.pass){const a=ev.find(e=>e.m&&e.m.yen===40000).d;if(d-a>5)return}
-   const other=(yen+t.local*n/7+3000*(n+1)+3000)*JPY+800,total=air+beds+other;if(!win||total<win.total)win={i,n,ev,air,beds,yen,total};return}
+   const other=(yen+t.local*n/7+3000*(n+1)+tick(n))*JPY+800,total=air+beds+other;if(!win||total<win.total)win={i,n,ev,air,beds,yen,total};return}
   const x=t.path[p];
   if(typeof x==="string"){const c=fare(x,d);if(c)go(p+1,d,left,[...ev,{d,fly:x,cost:c}],air+c,beds,yen)}
-  else if(Array.isArray(x)){for(let k=x[1];k<=Math.min(x[2],left);k++){let s=0;for(let j=0;j<k;j++)s+=bed(x[0],d+j);go(p+1,d+k,left-k,[...ev,{d,stay:x[0],k,cost:s}],air,beds+s,yen)}}
+  else if(Array.isArray(x)){const more=n>7&&x[2]>2?n-7:0,lo=p===1&&n>7&&t.path.length<8?Math.max(x[1],Math.floor(n*.4)):x[1];for(let k=lo;k<=Math.min(x[2]+more,left);k++){let s=0;for(let j=0;j<k;j++)s+=bed(x[0],d+j);go(p+1,d+k,left-k,[...ev,{d,stay:x[0],k,cost:s}],air,beds+s,yen)}}
   else{const y=typeof x.yen==="function"?x.yen(d):x.yen,nt=x.night||0;if(y===null||left<nt)return;go(p+1,d+nt,left-nt,[...ev,{d,m:x,cost:y}],air,beds,yen+y)}
  })(0,i,n,[],0,0,0);return win}
 function plans(t,from,to,n){const r=[];for(let i=from;i+n<=to;i++){const b=best(t,i,n);if(b)r.push(b)}return r}
 const cheapest=r=>r.reduce((a,b)=>!a||b.total<a.total?b:a,null);
-function days(t,b){const out={},add=(d,s)=>out[d]=(out[d]?out[d]+" ":"")+s,q={};
+function days(t,b,easy){let full=0;const out={},add=(d,s)=>out[d]=(out[d]?out[d]+" ":"")+s,q={};
  b.ev.forEach((e,j)=>{
   if(e.fly){const [a,z]=e.fly.split("_"),l=LIVE[e.fly+md(e.d)],h=l?`${l[0].split("–")[0]} `:"";add(e.d,z==="TPE"?`${h}從${AIR[a]}飛回台灣。${l&&parseInt(l[0])<7?"太早沒車，前一晚要待在機場附近。":""}`:`${h}從${AIR[a]}飛${AIR[z]}。`)}
   else if(e.m){add(e.d,e.m.say);if(e.m.night)add(e.d+1,t.after||"早上到東京，先寄行李，去淺草、上野。")}
   else{q[e.stay]=q[e.stay]||[...(t.pass&&e.stay==="東京"?["新幹線來回仙台、松島。"]:[]),...DO[e.stay]];const w=b.ev[j-1].m;if(w&&w.night&&e.stay==="東京"&&!t.after)q[e.stay].shift();
-   for(let k=1;k<e.k;k++){const d=e.d+k,s=q[e.stay].shift()||"自由活動。";add(d,s+(e.stay==="札幌"&&d>=32&&d<=39?" 晚上看雪祭。":""))}}});
+   for(let k=1;k<e.k;k++){const d=e.d+k,s=easy&&++full%3===0?"留白：睡晚一點，泡湯、逛街或補前一天沒去的。":q[e.stay].shift()||"自由活動。";add(d,s+(e.stay==="札幌"&&d>=32&&d<=39?" 晚上看雪祭。":""))}}});
  return Object.keys(out).map(Number).sort((a,b)=>a-b).map(d=>[d,out[d]])}
 const G=(k,i)=>{const [a,b]=k.split("_");return`https://www.google.com/travel/flights?q=${encodeURIComponent(`one way flights from ${a} to ${b} on ${iso(i)}`)}&hl=zh-TW&curr=TWD`};
+const NS=[5,6,7,8,9,10,11,12,13,14];$("n").innerHTML=NS.map(n=>`<option${n===7?" selected":""}>${n}</option>`).join("");
 let cur=TRIP.findIndex(t=>t.name==="札幌＋福岡"),pick=null,P=[];
 const row=(a,b)=>`<tr><td>${a}<td class="n">${b}</tr>`;
 function calc(){const v=(id,d)=>{const x=idx($(id).value);return Number.isFinite(x)?Math.min(LAST,Math.max(0,x)):d},n=+$("n").value;
@@ -126,16 +132,19 @@ function draw(){const t=TRIP[cur],all=P[cur],b=(pick!==null&&all.find(x=>x.i===p
  $("t1").textContent=t.name+(b?`，${mdw(b.i)}–${mdw(b.i+b.n)}`:"");$("why").textContent=b?t.why:"這段期間排不進這條路線，請放寬日期或多玩幾晚。";
  const low=[...all].sort((x,y)=>x.total-y.total).slice(0,3).map(x=>x.i);
  let c=[...WK].map(w=>`<span>${w}</span>`).join("");for(let i=0;i<=37;i++){const x=all.find(y=>y.i===i);c+=`<button data-d="${i}" ${x?"":"disabled"} class="${low.includes(i)?"low":""}" aria-pressed="${!!b&&b.i===i}">${md(i)}<b>${x?Math.round(x.total).toLocaleString("en-US"):"–"}</b></button>`}$("cal").innerHTML=c;
- if(!b){["legs","cost","days"].forEach(i=>$(i).innerHTML="");$("note").textContent=$("ln").textContent="";return}
+ if(!b){["legs","cost","days","len"].forEach(i=>$(i).innerHTML="");$("note").textContent=$("ln").textContent="";return}
+ const v=i=>Math.min(LAST,Math.max(0,idx($(i).value)||0)),fr=$("from").value?v("from"):0,to=$("to").value?v("to"):LAST;
+ $("len").innerHTML=NS.map(n=>[n,n===b.n?b:cheapest(plans(t,fr,to,n))]).filter(x=>x[1]).map(([n,x])=>`<tr${n===b.n?' class="on"':""}><td><button data-n="${n}">${n+1} 天 ${n} 晚</button><td>${md(x.i)}–${md(x.i+n)}<td class="n">${f(x.total)}<td class="n">${f(x.total/(n+1))}</tr>`).join("");
  let un=0;$("legs").innerHTML=b.ev.filter(e=>!e.stay).map(e=>{if(e.m)return`<tr><td>${mdw(e.d)}<td>${e.m.g}<td>${e.m.time}<td>${e.m.by}<td class="n">${e.cost?"¥"+e.cost.toLocaleString("en-US"):"已含"}<td>見說明</tr>`;
   const l=LIVE[e.fly+md(e.d)],[p,q]=e.fly.split("_");if(!l)un=1;return`<tr><td>${mdw(e.d)}<td>${AIR[p]} → ${AIR[q]}<td>${l?l[0]:"看連結"}<td>${l?l[1]+"，直飛":"看連結"}<td class="n">${f(e.cost)}<td><a href="${G(e.fly,e.d)}" target="_blank" rel="noopener">Google</a></tr>`}).join("");
  $("ln").textContent=un?"寫「看連結」的航段用的是 Google 月曆價，可能含轉機，點進去確認。":"";
  const s=b.ev.filter(e=>e.stay);
- $("cost").innerHTML=[["機票",b.air],[`住宿 ${s.reduce((a,e)=>a+e.k,0)} 晚`,b.beds],...(b.yen?[["跨城市車票、船票",b.yen*JPY]]:[]),["當地交通（估）",t.local*b.n/7*JPY],["餐飲（估，每天 ¥3,000）",3000*(b.n+1)*JPY],["門票（估）",3000*JPY],["網卡、保險（估）",800],["託運行李",bag]].map(r=>row(r[0],f(r[1]))).join("")+`<tr class="total"><td>合計<td class="n">${f(b.total+bag)}</tr>`;
+ $("cost").innerHTML=[["機票",b.air],[`住宿 ${s.reduce((a,e)=>a+e.k,0)} 晚`,b.beds],...(b.yen?[["跨城市車票、船票",b.yen*JPY]]:[]),["當地交通（估）",t.local*b.n/7*JPY],["餐飲（估，每天 ¥3,000）",3000*(b.n+1)*JPY],["門票（估）",tick(b.n)*JPY],["網卡、保險（估）",800],["託運行李",bag]].map(r=>row(r[0],f(r[1]))).join("")+`<tr class="total"><td>合計<td class="n">${f(b.total+bag)}</tr>`;
  $("note").innerHTML="住宿："+s.map(e=>{const en={札幌:"Sapporo",東京:"Tokyo",福岡:"Fukuoka",大阪:"Osaka",函館:"Hakodate",那霸:"Naha",旭川:"Asahikawa"}[e.stay];return`<a href="https://www.booking.com/searchresults.zh-tw.html?ss=${en}&checkin=${iso(e.d)}&checkout=${iso(e.d+e.k)}&group_adults=1&no_rooms=1&order=price&selected_currency=TWD&nflt=review_score%3D80" target="_blank" rel="noopener">${e.stay} ${e.k} 晚</a>約 ${f(e.cost)}`}).join("、")+"。用各時段 8 分以上最便宜的床位估算，連住時可能要換房或多付一點。";
- $("days").innerHTML=days(t,b).map(d=>`<div><dt>${mdw(d[0])}</dt><dd>${d[1]}</dd></div>`).join("")}
+ $("days").innerHTML=days(t,b,$("pace").value==="easy").map(d=>`<div><dt>${mdw(d[0])}</dt><dd>${d[1]}</dd></div>`).join("")}
 $("routes").addEventListener("click",e=>{const x=e.target.closest("button");if(x){cur=+x.dataset.i;pick=null;draw();$("t1").scrollIntoView()}});
 $("cal").addEventListener("click",e=>{const x=e.target.closest("button");if(x&&!x.disabled){pick=+x.dataset.d;draw();document.querySelector("#cal [aria-pressed=true]").focus()}});
+$("len").addEventListener("click",e=>{const x=e.target.closest("button");if(x){$("n").value=x.dataset.n;calc()}});$("pace").addEventListener("change",draw);
 ["from","to","n"].forEach(i=>$(i).addEventListener("change",calc));$("bag").addEventListener("input",draw);calc();
 
 </script></body></html>
